@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Reddit Video Saver",
+  "version": "1.0.0",
+  "author": "(Deathbringer98) Matthew Menchinton",
+  "description": "Detects Reddit videos on the current post, fetches video+audio, and merges into a single MP4 (personal use).",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "RVS: Reddit Video Saver",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "storage",
+    "offscreen",
+    "scripting",
+    "declarativeNetRequest"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "host_permissions": [
+    "*://*.reddit.com/*",
+    "*://v.redd.it/*",
+    "*://unpkg.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.reddit.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["page-extractor.js", "ffmpeg/*"],
+      "matches": ["*://*.reddit.com/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' https://unpkg.com; object-src 'self'"
+  }
+}

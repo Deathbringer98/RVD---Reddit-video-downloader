@@ -1,0 +1,159 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Reddit Video Downloader</title>
+    <style>
+      :root {
+        --bg-color: #ffffff;
+        --text-color: #000000;
+        --border-color: #ccc;
+        --input-bg: #ffffff;
+        --button-bg: #ffffff;
+        --button-text: #000000;
+        --tip-bg: #f9f9f9;
+        --help-text: #666;
+        --divider-color: #666;
+      }
+      
+      [data-theme="dark"] {
+        --bg-color: #1a1a1a;
+        --text-color: #ffffff;
+        --border-color: #444;
+        --input-bg: #2d2d2d;
+        --button-bg: #2d2d2d;
+        --button-text: #ffffff;
+        --tip-bg: #262626;
+        --help-text: #aaa;
+        --divider-color: #aaa;
+      }
+      
+      body { 
+        font-family: system-ui, Arial, sans-serif; 
+        min-width: 280px; 
+        margin: 12px; 
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        transition: background-color 0.3s, color 0.3s;
+        position: relative;
+        padding-top: 8px;
+      }
+      h1 { font-size: 16px; margin: 0 0 8px; color: var(--text-color); }
+      button { 
+        padding: 8px 12px; 
+        border-radius: 8px; 
+        border: 1px solid var(--border-color); 
+        cursor: pointer;
+        background-color: var(--button-bg);
+        color: var(--button-text);
+        transition: all 0.3s;
+      }
+      button:hover { opacity: 0.9; }
+      #status { margin-top: 10px; font-size: 12px; color: var(--text-color); }
+      .url-section { margin-bottom: 15px; }
+      .url-label { display: block; margin-bottom: 5px; font-weight: bold; color: var(--text-color); }
+      .url-input { 
+        width: 100%; 
+        padding: 6px; 
+        border: 1px solid var(--border-color); 
+        border-radius: 4px; 
+        margin-bottom: 8px; 
+        box-sizing: border-box;
+        background-color: var(--input-bg);
+        color: var(--text-color);
+        transition: all 0.3s;
+      }
+      .url-button { width: 100%; margin-bottom: 10px; }
+      .divider { text-align: center; margin: 10px 0; color: var(--divider-color); }
+      .current-tab-text { margin: 8px 0; color: var(--text-color); }
+      .help-text { display: block; color: var(--help-text); font-size: 11px; margin-top: 4px; }
+      .tip-jar { 
+        margin-top: 20px; 
+        padding: 12px; 
+        border-top: 1px solid var(--border-color); 
+        text-align: center; 
+        background: var(--tip-bg); 
+        border-radius: 8px;
+        transition: all 0.3s;
+      }
+      .tip-button { 
+        background: #f7931a; 
+        color: white; 
+        border: none; 
+        padding: 8px 16px; 
+        font-size: 12px; 
+        margin-top: 6px;
+        transition: background 0.2s;
+      }
+      .tip-button:hover { background: #e8851f; }
+      .btc-address { 
+        font-family: monospace; 
+        font-size: 10px; 
+        color: var(--help-text); 
+        margin-top: 4px; 
+        word-break: break-all; 
+        line-height: 1.2;
+        transition: color 0.3s;
+      }
+      .tip-info { font-size: 11px; color: var(--help-text); margin-bottom: 4px; }
+      .btc-hidden { display: none; }
+      .theme-toggle {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: none;
+        border: 1px solid var(--border-color);
+        color: var(--text-color);
+        padding: 4px 8px;
+        font-size: 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .theme-toggle:hover { 
+        background: var(--tip-bg); 
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+  <body>
+    <button id="themeToggle" class="theme-toggle">🌙</button>
+    <h1>Reddit Video Saver</h1>
+    
+    <div class="url-section">
+      <label for="urlInput" class="url-label">Reddit Video URL:</label>
+      <input type="text" id="urlInput" placeholder="Paste Reddit video URL here..." class="url-input">
+      <button id="downloadFromUrl" class="url-button">Download Video + Audio</button>
+      <small class="help-text">
+        🎬 Merges video + audio with FFmpeg (or separate files as fallback)
+      </small>
+    </div>
+    
+    <div class="divider">
+      OR
+    </div>
+    
+    <div>
+      <p class="current-tab-text">Use current tab:</p>
+      <button id="go">Download from Current Tab</button>
+      <small class="help-text">
+        🎬 Works on Reddit video post pages
+      </small>
+    </div>
+    
+    <div id="status"></div>
+    
+    <div class="tip-jar">
+      <div class="tip-info">
+        💡 Like this extension? Support development!
+      </div>
+      <button id="tipButton" class="tip-button">₿ Bitcoin Tip Jar</button>
+      <div class="btc-address btc-hidden" id="btcAddress">
+        bc1qcq92wl6skymvnz03facdxp5d2xha0ee56939lz
+      </div>
+    </div>
+    
+    <script src="popup.js"></script>
+  </body>
+</html>
